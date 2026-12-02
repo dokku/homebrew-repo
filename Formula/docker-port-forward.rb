@@ -2,14 +2,14 @@ class DockerPortForward < Formula
   desc "Forward local ports to running Docker containers or Compose services"
   homepage "https://github.com/dokku/docker-port-forward"
 
-  version "0.7.0"
+  version "0.8.0"
 
   if Hardware::CPU.intel?
     url "https://github.com/dokku/docker-port-forward/releases/download/v#{version}/docker-port-forward-darwin-amd64"
-    sha256 "add88e6670ce74a19015b38b61347e98a78be587f6f48572b6a10eef66b3e58c"
+    sha256 "fb48a18f831060693731418cf8611cff2250dab38db0a1b0b8530db934281b06"
   else
     url "https://github.com/dokku/docker-port-forward/releases/download/v#{version}/docker-port-forward-darwin-arm64"
-    sha256 "95841871597d36c2816d49cfb50adf02aefb21a2183199633114e8d689c3db7f"
+    sha256 "c8b8479184e265d6e1dcbffc01e9409a5dff2b444e6f8fafded465349f15d9f2"
   end
 
   license "MIT"
