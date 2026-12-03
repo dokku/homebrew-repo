@@ -3,11 +3,11 @@ class DockerContainerHealthchecker < Formula
   homepage "https://github.com/dokku/docker-container-healthchecker"
 
   if Hardware::CPU.intel?
-    url "https://github.com/dokku/docker-container-healthchecker/releases/download/v0.16.0/docker-container-healthchecker-darwin-amd64"
-    sha256 "5c5dc0bedb18e77b79b8b3c8cdfce04baa06105b6155e5f6890ecadb983ba965"
+    url "https://github.com/dokku/docker-container-healthchecker/releases/download/v0.18.0/docker-container-healthchecker-darwin-amd64"
+    sha256 "4cea95c9f3c0de813f001ab87005197f958ede6f320c934d47edac19fee26f0e"
   else
-    url "https://github.com/dokku/docker-container-healthchecker/releases/download/v0.16.0/docker-container-healthchecker-darwin-arm64"
-    sha256 "df30f020fae104309628e2ecea62d42a73c57d81bce2cfadcf7d5dd1869d34d5"
+    url "https://github.com/dokku/docker-container-healthchecker/releases/download/v0.18.0/docker-container-healthchecker-darwin-arm64"
+    sha256 "3b98ea632088dcf9c1073d83751e92442d4dd51588d3971bfcef2e051ce5b107"
   end
 
   license "BSD-3-Clause"
