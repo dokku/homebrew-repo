@@ -7,7 +7,7 @@ on:
 
 jobs:
   update:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -21,24 +21,40 @@ jobs:
           - lambda-builder
           - netrc
     steps:
-      - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@main
-
       - name: Checkout
         uses: actions/checkout@v7
-
-      - name: Tap repo
-        run: |
-          mkdir -p $(dirname $(brew --repo dokku/repo))
-          ln -s $PWD $(brew --repo dokku/repo)
+        with:
+          token: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
 
       - name: Update formula
-        id: update
-        run: |
-          brew livecheck dokku/repo/${{ matrix.formula }} --json | jq -r '.[0].version.latest' > /tmp/version
-          VERSION=$(cat /tmp/version)
-          VERSION=${VERSION#v}
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-          brew bump-formula-pr dokku/repo/${{ matrix.formula }} --no-browse --no-fork --version=$VERSION --base master
         env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORMULA: ${{ matrix.formula }}
+          GH_TOKEN: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
+        run: |
+          FILE="Formula/${FORMULA}.rb"
+          TAG="$(gh release view --repo "dokku/${FORMULA}" --json tagName --jq .tagName)"
+          BRANCH="update-${FORMULA}-${TAG}"
+
+          python3 .github/scripts/update-formula.py "$FILE" "$TAG"
+          if git diff --quiet -- "$FILE"; then
+            exit 0
+          fi
+
+          OPEN="$(gh pr list --state open --limit 100 --json files --jq ".[] | select(any(.files[]; .path == \"${FILE}\"))")"
+          EXISTING="$(gh pr list --state all --head "$BRANCH" --json number --jq '.[].number')"
+          if [ -n "$OPEN" ] || [ -n "$EXISTING" ]; then
+            echo "A pull request already exists for ${FORMULA}; nothing to do."
+            exit 0
+          fi
+
+          git config user.name "Dokku Bot"
+          git config user.email "no-reply@dokku.com"
+          git checkout -b "$BRANCH"
+          git add "$FILE"
+          git commit -m "chore(${FORMULA}): bump to ${TAG}"
+          git push origin "$BRANCH"
+          gh pr create \
+            --head "$BRANCH" \
+            --base master \
+            --title "chore(${FORMULA}): bump to ${TAG}" \
+            --body "Automated bump of ${FORMULA} to ${TAG}."
