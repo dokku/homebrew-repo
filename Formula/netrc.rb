@@ -3,11 +3,11 @@ class Netrc < Formula
   homepage "https://github.com/dokku/netrc"
 
   if Hardware::CPU.intel?
-    url "https://github.com/dokku/netrc/releases/download/v0.10.3/netrc-darwin-amd64"
-    sha256 "77bc106aba0da00033140515e5381603b001caa5dfb889d468198763eade6ac8"
+    url "https://github.com/dokku/netrc/releases/download/v0.12.0/netrc-darwin-amd64"
+    sha256 "cb0e4f9ef2410058e4ba54f1eedeb6fb53c98805c5661638a8782b404650f63b"
   else
-    url "https://github.com/dokku/netrc/releases/download/v0.10.3/netrc-darwin-arm64"
-    sha256 "00551130838bdb60e2ac26fc0b11102ee3a59f6f6956e1933912cc6421385c2a"
+    url "https://github.com/dokku/netrc/releases/download/v0.12.0/netrc-darwin-arm64"
+    sha256 "6f518f782a72335409367e4d51c4ee3b6a15e617a192e049300c55fa7394e5b3"
   end
 
   license "MIT"
