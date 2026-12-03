@@ -3,11 +3,11 @@ class LambdaBuilder < Formula
   homepage "https://github.com/dokku/lambda-builder"
 
   if Hardware::CPU.intel?
-    url "https://github.com/dokku/lambda-builder/releases/download/v0.9.2/lambda-builder-darwin-amd64"
-    sha256 "9cee4a0ec028d2b1bd10282b80c89fa9f515942313c3ca20bae56691be47fae4"
+    url "https://github.com/dokku/lambda-builder/releases/download/v0.10.0/lambda-builder-darwin-amd64"
+    sha256 "8e1ed133808b0204b79fae38a8c6d60a7a1b6dafde305c531742214ba3da3e68"
   else
-    url "https://github.com/dokku/lambda-builder/releases/download/v0.9.2/lambda-builder-darwin-arm64"
-    sha256 "9177e2f4e52b32900d1e7b9dd8ab8dc085b10e58c5f399d2f56d47fd6a45d034"
+    url "https://github.com/dokku/lambda-builder/releases/download/v0.10.0/lambda-builder-darwin-arm64"
+    sha256 "44f74b88b47e484dabf0ad07adb9b3192ed7b730da72291f091f719c424588a8"
   end
 
   license "MIT"
